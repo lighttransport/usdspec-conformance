@@ -4,7 +4,7 @@ name: browser-wasm
 # it as the stable `wasm-phase1` release, and redeploys GitHub Pages so
 # /browser/wasm/lightusd.{js,wasm} are served same-origin.
 #
-# Defaults to lighttransport/LightUSD@mtlx-conformance. Override with repository
+# Defaults to lighttransport/LightUSD@main. Override with repository
 # variables (Settings > Variables > Actions):
 #   LIGHTUSD_REPOSITORY   e.g. lighttransport/LightUSD
 #   LIGHTUSD_REF          a pinned commit or branch with src/ + web/
@@ -46,7 +46,7 @@ jobs:
         run: |
           # Precedence: dispatch input > repository variable > default.
           repo="${IN_REPO:-${VAR_REPO:-lighttransport/LightUSD}}"
-          ref="${IN_REF:-${VAR_REF:-mtlx-conformance}}"
+          ref="${IN_REF:-${VAR_REF:-main}}"
           echo "repo=$repo" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Building $repo@$ref"

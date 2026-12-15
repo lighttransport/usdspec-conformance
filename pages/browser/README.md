@@ -51,7 +51,7 @@ Tooling:
 - `smoke.mjs` — schema-validate every `case/*.json` (run from the repo root)
 
 CI: `.github/workflows/browser-wasm.yml` builds the wasm on demand
-(`workflow_dispatch`) from **lighttransport/lightusd@large-scene** by default
+(`workflow_dispatch`) from **lighttransport/lightusd@main** by default
 (override with the `LIGHTUSD_REPOSITORY`/`LIGHTUSD_REF` repository variables or
 dispatch inputs; add a `LIGHTUSD_TOKEN` secret only if that repo is private).
 It publishes the stable **`wasm-phase1`** release with

@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: ${{ vars.LIGHTUSD_REPOSITORY || 'lighttransport/LightUSD' }}
-          ref: ${{ vars.LIGHTUSD_REF || 'mtlx-conformance' }}
+          ref: ${{ vars.LIGHTUSD_REF || 'main' }}
           path: lightusd
           submodules: recursive
           token: ${{ secrets.LIGHTUSD_TOKEN || secrets.GITHUB_TOKEN }}

@@ -8,7 +8,7 @@
       "js_url": "wasm/lightusd.js",
       "sha256": "PLACEHOLDER",
       "size_bytes": null,
-      "source_revision": "lighttransport/LightUSD@mtlx-conformance",
+      "source_revision": "lighttransport/LightUSD@main",
       "release": "wasm-phase1"
     },
     {
