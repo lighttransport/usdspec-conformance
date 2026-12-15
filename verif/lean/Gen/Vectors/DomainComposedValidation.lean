@@ -574,7 +574,7 @@ def cases : List Probe := [
     checks := fun bad => (0, materialXUnknownPortCount
       (if bad then ["inputs:base_color", "outputs:out"] else ["inputs:value", "outputs:out"])
       ["inputs:value"]) },
-  { id := "materialx-nodedef-output-type", kind := "Shader", rule := "shade.shader.typeMismatch"
+  { id := "materialx-nodedef-output-type", kind := "Shader", rule := "shade.materialX.outputType"
     before := "color3f outputs:out = (0,1,0)"
     after := "float outputs:out = 1"
     common := "uniform token info:id = \"ND_constant_color3\""
