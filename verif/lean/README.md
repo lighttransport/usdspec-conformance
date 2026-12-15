@@ -101,7 +101,7 @@ ordering properties of that model; it does not make it identical to OpenUSD's
 byte comparator. The literal/compatibility split is recorded per registry row in
 `data/model-classification.json` (10 `dual` rows with distinct literal and
 OpenUSD-compatible declarations, 7 `compat-observation` rows naming the
-implemented side, 53 spec defects, 3 notes) and checked by
+implemented side, 54 spec defects, 3 notes) and checked by
 `scripts/check-lean-model-split.py`; citations are checked by
 `scripts/check-lean-spec-citations.py`.
 

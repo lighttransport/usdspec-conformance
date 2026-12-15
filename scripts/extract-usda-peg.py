@@ -90,6 +90,22 @@ def propose_repairs(rules, legacy_raw):
     node = copy("Utf8Character")
     node[1].insert(0, ["cls", [["range", 9, 9]]])
     put("Utf8Character", "LEAN-810", node)
+
+    # aousd/specifications-public#3, 2026-12-14 correction: root prim specs
+    # require the same termination as child prim specs; reorder rootPrims may
+    # interleave and accepts Crlf or ';', and only the final layer item may
+    # omit its trailing newline.
+    for name, body in (
+        ("ReorderRootPrimsStatement",
+         "'reorder' (InlinePadding)+ 'rootPrims' Assignment NameList"),
+        ("LayerItem", "ReorderRootPrimsStatement / PrimSpec"),
+        ("TerminatedLayerItem",
+         "ReorderRootPrimsStatement (SinglelinePadding)* StatementSeparator / "
+         "PrimSpec (SinglelinePadding)* Crlf"),
+        ("LayerContent", "(TerminatedLayerItem / MultilinePadding)* (LayerItem (SinglelinePadding)*)?"),
+        ("LayerSpec", "LayerHeader (MultilinePadding)* (LayerMetadata (MultilinePadding)*)? LayerContent"),
+    ):
+        put(name, "LEAN-813", parse_expr(body))
     return proposals
 
 
@@ -438,7 +454,7 @@ def emit_lean(g):
     out.append(f"{c['usda_rules_text']} USDA rule texts ({c['templates']} templates) + {c['path_rules_text']} path rule texts;")
     out.append(f"{c['expanded_rules']} rules after template expansion. Entry rule `{g['entry']}` (L11212).")
     out.append("`usda` is the literal text; `repairs` are the minimal overrides behind")
-    out.append("SPEC-ISSUE: LEAN-802, LEAN-805..810 (see UsdSpec/Usda/Peg.lean docs and ISSUES.md).")
+    out.append("SPEC-ISSUE: LEAN-802, LEAN-805..810, LEAN-813 (see UsdSpec/Usda/Peg.lean docs and ISSUES.md).")
     out.append("-/")
     out.append("")
     out.append("namespace UsdSpec.Usda.Peg")
@@ -591,6 +607,30 @@ SPEC-ISSUE: LEAN-810 — a tab inside a string or comment is not in the language
 theorem tab_in_string_rejected :
     accepts usda "String" "\"a\tb\"" = false ∧ accepts usdaRepaired "String" "\"a\tb\"" = true
     ∧ accepts usda "Comment" "# a\tb" = false := by decide +kernel
+
+/-- LEAN-813 witness: 1.1.0 `LayerSpec` (L11212) lets `MultilinePadding` separate
+root items, so `def "a" {} def "b" {}` parses while the same nesting in a prim body is
+rejected. The corrected layer productions require a `Crlf`-terminated root prim (or
+`reorder rootPrims` with `Crlf` or `;`) between items, allow interleaving, and only
+omit the final item's newline.
+SPEC-ISSUE: LEAN-813 — root prim statement termination differs from child prims. -/
+theorem layer_separator_rules :
+    accepts usda "LayerSpec" "#usda 1.0\ndef \"a\" {} def \"b\" {}\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {} def \"b\" {}\n" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}\ndef \"b\" {}\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}\r\ndef \"b\" {}\r\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {} def \"b\" {}" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" { def \"b\" {} }\n" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {\n  custom int x = 1;\n}\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {\n  def \"b\" {};\n}\n" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}  " 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}\nreorder rootPrims = [\"b\"]\ndef \"b\" {}\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\nreorder rootPrims = [\"b\"]; def \"b\" {}\n" 5000 = true
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\nreorder rootPrims = [\"b\"] def \"b\" {}\n" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}; def \"b\" {}\n" 5000 = false
+    ∧ accepts usdaRepaired "LayerSpec" "#usda 1.0\ndef \"a\" {}\nreorder rootPrims = [\"a\"]" 5000 = true := by
+  decide +kernel
 
 /-- LEAN-801 (M4) re-checked on the full grammar: `prepend apiSchemas = []` is not
 `ListOpMetadata`, `prepend apiSchemas = ["A"]` is; `references = []` is. -/

@@ -32,12 +32,22 @@ exponential in the worst case, but linear-ish on the USDA rules in practice.
 Positions are carried explicitly next to the remaining input (`p`, `rest` with
 the invariant `rest = input.drop p`) so the `star` progress test is O(1).
 
+The upstream correction for aousd/specifications-public#3 (2026-12-14) is in the
+repaired grammar as LEAN-813 (resolved in next aousd spec): root prim specs
+require the same `Crlf` statement termination as child prim specs, `reorder
+rootPrims` may interleave with them and accepts `Crlf` or `;`, and only the final
+layer item may omit a trailing newline. The corrected productions split
+`LayerItem`, `TerminatedLayerItem`, `LayerContent` and
+`ReorderRootPrimsStatement` and update `LayerSpec` (L11208, L11212).
+
 Spec examples that are not in the language (no Lean declaration; recorded as
 `Gen.UsdaVec` rows and confirmed with pxr 26.11):
 SPEC-ISSUE: LEAN-811 — examples at L4692, L4753, L5288, L5332 (missing `)`), L6545
 (curly quotes), L4844 (commas between variants) do not parse.
 SPEC-ISSUE: LEAN-812 — L10342-10348 shows `append rel myRel` without assignment, but
 `ListOpMetadata` requires `Assignment ListOpValue` (L10388).
+SPEC-ISSUE: LEAN-813 — the 1.1.0 layer grammar lets space separate root prim specs
+(L11208, L11212), unlike child prim specs at L10938-10945.
 -/
 
 namespace UsdSpec.Usda.Peg

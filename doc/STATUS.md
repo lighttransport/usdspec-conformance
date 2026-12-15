@@ -21,7 +21,7 @@ here must be re-measured after any change (`ctest --test-dir build`).
 | Lean proofs | `lean_build`, `lean_test`, `lean_axioms`, `lean_axiom_audit_tests` | Full `UsdSpec` build; kernel/`decide` examples; 3,302 theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (no `sorry`, `native_decide`, `bv_decide`) |
 | Generated artifacts | `lean_vectors_check` | 20 generated vector files have no drift from the Lean generators |
 | Unicode | `lean_unicode_conformance` | Hash-pinned UCD 15.1.0; independent XID/normalization table generation; four negative trust controls; Lean NFC/NFD against the official 19,074-row corpus and all 1,095,035 scalars outside it; 3.8M-string idempotence sweep; 15,519 table-invariant checks |
-| Registry gates | `spec_citations`, `model_split`, `issue_tags` | All 73 findings have valid spec line citations and quoted text found in the cited lines; every finding is classified literal/compat with resolvable Lean declarations; every `SPEC-ISSUE` tag is registered |
+| Registry gates | `spec_citations`, `model_split`, `issue_tags` | All 74 findings have valid spec line citations and quoted text found in the cited lines; every finding is classified literal/compat with resolvable Lean declarations; every `SPEC-ISSUE` tag is registered |
 | LightUSD reflection | `reflection_table`, `reflection_environment`, `reflection_checker_tests` | The validator's rule-to-Lean table (16 references) resolves to real declarations, also in the compiled Lean environment |
 | Differential vs stock OpenUSD | `pcp_json_contract`, `primindex_vectors`, `layerstack_vectors`, `raw_metadata`, `usda_strings`, `usda_keys`, `name_order`, `listop_modes` | Lean-generated or hand-written cases agree between LightUSD and stock OpenUSD 26.11 (prim-index: 256 layered arc-edit cases plus 10 mechanism cases; layer stacks: 94 graphs; PCP JSON: 39 contract tests) |
 | AOUSD composition | `aousd_composition` | 138 supplemental composition cases retained; ratchets below |
@@ -76,7 +76,7 @@ Scope limits that matter:
 
 ## 4. Findings registry
 
-73 `SPEC-ISSUE` findings in `verif/lean/ISSUES.md` (60 confirmed, 9
+74 `SPEC-ISSUE` findings in `verif/lean/ISSUES.md` (61 confirmed, 9
 openusd-differs, 3 notes, 1 verified; `model_split` also rejects malformed rows). Each was re-read by an independent reviewer against the spec and its
 Lean declaration; no claim was refuted, and citation and wording corrections were
 applied. Drafts for upstream reports are in `issues/aousd/08`-`21` (and `01`-`07`);

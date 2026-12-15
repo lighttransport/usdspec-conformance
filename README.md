@@ -63,7 +63,7 @@ open items. Headline numbers at the time of the split:
   Do not call this parity.
 - General NFC idempotence is **not proved**; the evidence is the official
   normalization corpus, a bounded sweep and table-invariant checks.
-- Registry: 73 findings, each citation checked mechanically and re-read by an
+- Registry: 74 findings, each citation checked mechanically and re-read by an
   independent reviewer; claims depending on OpenUSD behavior are recorded as
   stock-oracle observations, not proofs.
 

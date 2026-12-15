@@ -314,5 +314,9 @@
  "LEAN-812": {
   "kind": "spec-defect",
   "note": "literal specification text is internally inconsistent or unimplementable; Lean states the defect, implementation follows the verified OpenUSD behavior"
+ },
+ "LEAN-813": {
+  "kind": "spec-defect",
+  "note": "literal specification text is internally inconsistent or unimplementable; Lean states the defect, implementation follows the verified OpenUSD behavior"
  }
 }

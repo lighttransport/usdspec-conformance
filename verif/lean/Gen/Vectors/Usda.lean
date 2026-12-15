@@ -12,7 +12,7 @@ Row: `LEAN_USDA(id, source, text, peg_literal, peg_repaired, expect, note)`
   (the layer is `text`).
 * `peg_literal`: the spec PEG exactly as written (`UsdSpec.Usda.Peg.usda`, entry
   `LayerSpec`) consumes the whole input. `peg_repaired`: the same with `repairs`
-  (SPEC-ISSUE LEAN-802, LEAN-805..810).
+  (SPEC-ISSUE LEAN-802, LEAN-805..810, LEAN-813).
 * `expect`, for LightUSD `LoadUSDAFromString` with
   `LoadOptions.parse_options.strict_aousd_conformance = true`:
   `1` must succeed (repaired PEG accepts; inline rows: pxr 26.11 also accepts),
@@ -105,9 +105,19 @@ def snippets : List (String × String × Bool) := [
   ("kw_attrname", "#usda 1.0\ndef \"a\" {\n  token def = \"x\"\n}\n", true),
   ("listop_noassign", "#usda 1.0\n(\n  append rel myRel\n)\n", false),
   ("ml_newline", "#usda 1.0\ndef \"a\" {\n  string s = \"\"\"a\nb\"\"\"\n}\n", true),
+  ("nested_prim_semi", "#usda 1.0\ndef \"a\" {\n  def \"b\" {};\n}\n", false),
+  ("nested_same_line", "#usda 1.0\ndef \"a\" { def \"b\" {} }\n", false),
   ("noeol", "#usda 1.0\ndef \"a\" {\n}", true),
   ("prop_close_same_line", "#usda 1.0\ndef \"a\" {\n  int x = 1 }\n", false),
+  ("prop_semi", "#usda 1.0\ndef \"a\" {\n  custom int x = 1;\n}\n", true),
   ("rel_default", "#usda 1.0\ndef \"a\" {\n  rel r.default = </a>\n}\n", true),
+  ("reorder_root_interleaved", "#usda 1.0\ndef \"a\" {}\nreorder rootPrims = [\"b\"]\ndef \"b\" {}\n", true),
+  ("reorder_root_noeol", "#usda 1.0\ndef \"a\" {}\nreorder rootPrims = [\"a\"]", true),
+  ("reorder_root_semicolon", "#usda 1.0\nreorder rootPrims = [\"b\"]; def \"b\" {}\n", true),
+  ("reorder_root_space_prim", "#usda 1.0\nreorder rootPrims = [\"b\"] def \"b\" {}\n", false),
+  ("root_same_line", "#usda 1.0\ndef \"a\" {} def \"b\" {}\n", false),
+  ("root_semi", "#usda 1.0\ndef \"a\" {}; def \"b\" {}\n", false),
+  ("root_trailing_space_noeol", "#usda 1.0\ndef \"a\" {}  ", true),
   ("tab_in_string", "#usda 1.0\ndef \"a\" {\n  string s = \"a\tb\"\n}\n", true),
   ("trailing_dot", "#usda 1.0\ndef \"a\" {\n  float x = 1.\n}\n", true),
   ("varcomma", "#usda 1.0\n\ndef \"Ref\" (\n    variantSets = [\"v\"]\n    variants = {\n        string v = \"y\"\n    }\n)\n{\n    variantSet \"v\" = {\n        \"x\" {\n            def \"X\"\n            {\n            }\n        },\n        \"y\" {\n            def \"Y\"\n            {\n            }\n        }\n    }\n}\n", false),
@@ -198,9 +208,11 @@ def expectOf (rep pxr : Bool) : Int := if rep && pxr then 1 else if !rep && !pxr
 
 def noteOf (lit rep pxr : Bool) : String :=
   if lit && rep && pxr then "accepted as written"
-  else if rep && pxr then "literal PEG rejects (spec defect LEAN-805..810); repaired accepts"
-  else if !rep && !pxr then "rejected by the PEG and by pxr"
+  else if rep && pxr then "literal PEG rejects (spec defect LEAN-805..810/813); repaired accepts"
+  else if !lit && !rep && !pxr then "rejected by the PEG and by pxr"
+  else if lit && !rep && !pxr then "literal PEG accepts (spec defect LEAN-813); repaired rejects like pxr"
   else if rep then "PEG accepts, pxr rejects (semantic error, not grammar)"
+  else if !rep && !pxr then "repaired PEG rejects and pxr rejects"
   else "PEG rejects, pxr accepts"
 
 def inlineRow (name text : String) (pxr : Bool) : String :=
