@@ -55,7 +55,7 @@ const PAGES = [
   { src: 'verif/lean/README.md', out: 'formalization', label: 'Lean formalization' },
   { src: 'verif/lean/REFLECTION.md', out: 'reflection', label: 'Reflection' },
   { src: 'verif/lean/ISSUES.md', out: 'findings', label: 'Spec findings' },
-  { src: 'doc/validation/verification-2026-11-07.md', out: 'verification', label: 'Verification report' },
+  { src: 'doc/validation/verification-2026-12-15.md', out: 'verification', label: 'Verification report' },
   { src: 'doc/validation/lean-followup-status.md', out: 'ledger', label: 'Execution ledger' },
 ];
 

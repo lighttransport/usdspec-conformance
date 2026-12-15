@@ -46,7 +46,7 @@ relative `./<name>.html` links).
 | `formalization.html` / `formalization.md` | `verif/lean/README.md` |
 | `reflection.html` / `reflection.md` | `verif/lean/REFLECTION.md` |
 | `findings.html` / `findings.md` | `verif/lean/ISSUES.md` |
-| `verification.html` / `verification.md` | `doc/validation/verification-2026-11-07.md` |
+| `verification.html` / `verification.md` | `doc/validation/verification-2026-12-15.md` |
 | `ledger.html` / `ledger.md` | `doc/validation/lean-followup-status.md` |
 
 Note: `verif/lean/README.md` documents commands that require local generated

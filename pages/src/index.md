@@ -35,29 +35,30 @@ in Lean 4 accomplishes three things that plain reading cannot:
 
 | Component | Role |
 |---|---|
-| Lean model (`verif/lean/UsdSpec`, 44 modules) | Machine-checked model of the normative parts of the spec: list operations, dictionaries, layer offsets, paths and element ordering, Unicode, crate (integer coding, LZ4 framing, value reps), USDA grammar/round-trip, schema families, population, strength ordering, composition (incl. a trimmed prim-index builder), value resolution. |
+| Lean model (`verif/lean/UsdSpec`, 59 modules) | Machine-checked model of the normative parts of the spec: list operations, dictionaries, layer offsets, paths and element ordering, Unicode, crate (integer coding, LZ4 framing, value reps), USDA grammar/round-trip, schema families, population, strength ordering, composition (incl. a trimmed prim-index builder), value resolution. |
 | [LightUSD](https://github.com/lighttransport/tinyusdz) (`src/next`) | The implementation under test; its C++ consumers read the Lean-generated vectors (refreshed from this repository's generators). |
 | Stock OpenUSD 26.11 | The conformance oracle (`usd-core==26.11`, hash-pinned), the baseline for differential testing. A separately built local OpenUSD track records fork-compatibility results. |
 | AOUSD supplemental composition suite 1.0.1 | Upstream's 138-case composition corpus, used as an additional ratcheted suite. |
 | Unicode UCD 15.1.0 | Hash-pinned reference data for XID and normalization gates (official corpus, negative controls, sweeps). |
-| Findings registry | 73 `SPEC-ISSUE` findings with citations, classification and reviewer sign-off; drafts for upstream reports live in `issues/`. |
+| Findings registry | 74 `SPEC-ISSUE` findings with citations, classification and reviewer sign-off; drafts for upstream reports live in `issues/`. |
 
 ## Current status (snapshot)
 
-Headline numbers at the time of the 2026-11-07 verification (see also the
+Headline numbers at the time of the 2026-12-15 verification (see also the
 [Status](./status.html) page, which is the detailed, dated record):
 
-- Lean: full build with **no `sorry`**; 20 generated artifacts with no drift; the
-  axiom audit passes for **3,302 theorems** over 44 modules depending only on
+- Lean: full build with **no `sorry`**; 33 generated artifacts with no drift; the
+  axiom audit passes for **3,842 theorems** over 59 modules depending only on
   `propext`, `Classical.choice`, `Quot.sound`.
-- Latest full local execution: **37/37 tests passed, zero skips** (2026-11-07),
-  including stock and source-built local OpenUSD 26.11 tracks.
-- Strict lossless PCP comparison against stock OpenUSD 26.11: **120 exact /
-  15 differing of 135 composition cases** (ratchet goal: 0). This is **not
-  parity**; do not describe it as such.
+- Latest full local execution: **49 tests registered, 48 passed, 1 optional
+  MaterialX test skipped, 0 failed** (2026-12-15), including stock and
+  source-built local OpenUSD 26.11 tracks.
+- Strict lossless PCP comparison against stock OpenUSD 26.11 remains capped by
+  the 15-difference ratchet (goal: 0). This is **not parity**; do not describe it
+  as such.
 - General NFC idempotence is **not proved**; the evidence is executed (official
   Unicode corpus, bounded sweep, table-invariant checks).
-- Registry: **73 findings** (60 confirmed, 9 openusd-differs, 3 notes,
+- Registry: **74 findings** (61 confirmed, 9 openusd-differs, 3 notes,
   1 verified), each re-read by an independent reviewer; nothing filed upstream
   yet.
 
@@ -76,7 +77,7 @@ Findings by category (numbering bands of the registry; see the
 | 5xx | Composition | 11 |
 | 6xx | Population | 5 |
 | 7xx | Value resolution | 20 |
-| 8xx | USDA grammar | 11 |
+| 8xx | USDA grammar | 12 |
 
 Caution with unpublished findings: drafts exist in `issues/aousd/01`-`21`, but
 **nothing has been filed** with AOUSD or OpenUSD yet.
@@ -103,7 +104,7 @@ Caution with unpublished findings: drafts exist in `issues/aousd/01`-`21`, but
 | [Status](./status.html) | Full verification and conformance status, open items, how to reproduce. |
 | [Lean formalization](./formalization.html) | Modules, build instructions, axiom audit, Unicode conformance gates. |
 | [Reflection](./reflection.html) | How the model is reflected into LightUSD. |
-| [Spec findings](./findings.html) | The 73-entry findings registry (the AOUSD spec gaps). |
+| [Spec findings](./findings.html) | The 74-entry findings registry (the AOUSD spec gaps). |
 | [Verification report](./verification.html) | Latest dated full-suite setup and execution report. |
 | [Execution ledger](./ledger.html) | Detailed, dated follow-up and checkpoint ledger. |
 
