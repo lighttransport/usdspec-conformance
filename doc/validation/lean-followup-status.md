@@ -2144,3 +2144,50 @@ Prim-index follow-through (2026-11-07):
   its outputs, and Hangul composition inverts decomposition on all 11,172
   syllables. Kernel `decide` over these tables did not finish in 15 minutes, so
   they are executable checks, not theorems.
+
+
+## 2026-12-15: layer grammar correction and verification re-run
+
+- Reflected the aousd/specifications-public#3 correction (2026-12-14 comment)
+  into the Lean model as `LEAN-813`: added `ReorderRootPrimsStatement`,
+  `TerminatedLayerItem`, and `LayerContent` repairs plus the updated `LayerItem`
+  and `LayerSpec`; added the kernel-checked `layer_separator_rules` witness.
+  The registry row is marked `resolved in next aousd spec` (registry now 74
+  findings: 61 confirmed, 9 openusd-diffs, 3 notes, 1 verified). Generated USDA
+  vectors cover root same-line rejection, nested prim/property separators,
+  interleaved `reorder rootPrims`, semicolon handling, and optional final
+  newline.
+- Strict LightUSD `main` parsing now enforces the corrected `PrimItem` and layer
+  termination rules and falls back from parallel prim runs when sibling
+  separation is not newline-compatible; focused regressions cover both
+  directions. Refreshed the LightUSD Lean vector copy (`1bcfb9ba1` pushed).
+  Stock and local OpenUSD 26.11 agree with all 12 checked separator/root-order
+  cases.
+- Updated the domain composed-validation vector expectation for MaterialX
+  node-def output-type mismatches to LightUSD `main`'s current
+  `shade.materialX.outputType` rule; regenerated the vector table and refreshed
+  the LightUSD copy (`31d04af98` pushed).
+- Full local verification re-run (2026-12-15) with LightUSD `main` and the
+  source-built local OpenUSD track: 49 tests registered, **48 passed, 1 skipped,
+  0 failed** in 659.77 s. The skipped test is the optional
+  `domain_mtlx_runtime` check because the available stock and local OpenUSD
+  builds lack `usdMtlx`. Local `lightusd-c` generated lowerings were regenerated
+  with `tools/lean2c.py` so `lean2c_check`, `c2lean_check`, and `cdiff` ran and
+  passed.
+  - Axiom audit: 3,842 theorems (588 private) across 59 modules; only
+    `propext`, `Classical.choice`, `Quot.sound`.
+  - Generated artifacts: 33 artifacts without drift; native copy agrees.
+  - Native vector replay: 39,101 checks, 0 failures; native schema validation
+    passed.
+  - Reflection: 61/61 references resolved; compiled environment and checker
+    tests passed.
+  - Composition: stock and local strict lossless PCP tracks pass at the
+    configured 15-difference ceiling; supplemental and domain categories pass.
+- Published the dated report as
+  [verification-2026-12-15.md](verification-2026-12-15.md) and pointed the
+  rendered `/verification` page at it. Registry and site snapshot counts updated.
+  Records: `build/ctest-2026-12-15-final.log`, `build/results.xml`,
+  `build/stock-provenance.json`, `build/local-provenance.json`.
+- Formalization and verification commits pushed to `usdspec-conformance` main
+  (`538637f`, `d118fd9`, `89c5416`, `f6ae76b`). A draft upstream comment is kept
+  locally; no upstream filing or posting was performed.
